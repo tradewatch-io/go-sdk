@@ -107,7 +107,10 @@ func TestCurrenciesGetQuotesWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 	)
 	request := &sdk.CurrenciesGetQuotesRequest{
-		Symbols: "symbols",
+		Symbols: "EURUSD,GBPUSD",
+		Precision: sdk.Int(
+			4,
+		),
 	}
 	_, invocationErr := client.Currencies.GetQuotes(
 		context.TODO(),
@@ -118,7 +121,7 @@ func TestCurrenciesGetQuotesWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestCurrenciesGetQuotesWithWireMock", "GET", "/currencies/quotes", map[string]string{"symbols": "symbols"}, 1)
+	VerifyRequestCount(t, "TestCurrenciesGetQuotesWithWireMock", "GET", "/currencies/quotes", map[string]string{"symbols": "EURUSD,GBPUSD", "precision": "4"}, 1)
 }
 
 func TestCurrenciesGetQuoteWithWireMock(
@@ -133,7 +136,7 @@ func TestCurrenciesGetQuoteWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 	)
 	request := &sdk.CurrenciesGetQuoteRequest{
-		Symbol: "EUR-USD",
+		Symbol: "EURUSD",
 		Precision: sdk.Int(
 			4,
 		),
@@ -147,7 +150,7 @@ func TestCurrenciesGetQuoteWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestCurrenciesGetQuoteWithWireMock", "GET", "/currencies/quote", map[string]string{"symbol": "EUR-USD", "precision": "4"}, 1)
+	VerifyRequestCount(t, "TestCurrenciesGetQuoteWithWireMock", "GET", "/currencies/quote", map[string]string{"symbol": "EURUSD", "precision": "4"}, 1)
 }
 
 func TestCurrenciesGetSymbolsWithWireMock(
@@ -196,4 +199,61 @@ func TestCurrenciesGetInsightsWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestCurrenciesGetInsightsWithWireMock", "GET", "/currencies/insights", nil, 1)
+}
+
+func TestCurrenciesGetHistoricalOhlcWithWireMock(
+	t *testing.T,
+) {
+	wiremockPort := os.Getenv("WIREMOCK_PORT")
+	if wiremockPort == "" {
+		wiremockPort = "8080"
+	}
+	WireMockBaseURL := "http://localhost:" + wiremockPort
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &sdk.CurrenciesGetHistoricalOhlcRequest{
+		Symbol:     "EURUSD",
+		Resolution: sdk.HistoricalDataResolutionValue86400,
+		Start:      1797206400,
+		End:        1797552000,
+	}
+	_, invocationErr := client.Currencies.GetHistoricalOhlc(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestCurrenciesGetHistoricalOhlcWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestCurrenciesGetHistoricalOhlcWithWireMock", "GET", "/currencies/EURUSD/ohlc", map[string]string{"resolution": "86400", "start": "1797206400", "end": "1797552000"}, 1)
+}
+
+func TestCurrenciesGetHistoricalTicksWithWireMock(
+	t *testing.T,
+) {
+	wiremockPort := os.Getenv("WIREMOCK_PORT")
+	if wiremockPort == "" {
+		wiremockPort = "8080"
+	}
+	WireMockBaseURL := "http://localhost:" + wiremockPort
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &sdk.CurrenciesGetHistoricalTicksRequest{
+		Symbol: "EURUSD",
+		Start:  1797345000,
+		End:    1797345060,
+	}
+	_, invocationErr := client.Currencies.GetHistoricalTicks(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestCurrenciesGetHistoricalTicksWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestCurrenciesGetHistoricalTicksWithWireMock", "GET", "/currencies/EURUSD/ticks", map[string]string{"start": "1797345000", "end": "1797345060"}, 1)
 }
