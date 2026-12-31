@@ -74,7 +74,10 @@ func TestStocksGetQuotesWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 	)
 	request := &sdk.StocksGetQuotesRequest{
-		Symbols: "symbols",
+		Symbols: "AAPL,MSFT",
+		Precision: sdk.Int(
+			2,
+		),
 	}
 	_, invocationErr := client.Stocks.GetQuotes(
 		context.TODO(),
@@ -85,7 +88,7 @@ func TestStocksGetQuotesWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestStocksGetQuotesWithWireMock", "GET", "/stocks/quotes", map[string]string{"symbols": "symbols"}, 1)
+	VerifyRequestCount(t, "TestStocksGetQuotesWithWireMock", "GET", "/stocks/quotes", map[string]string{"symbols": "AAPL,MSFT", "precision": "2"}, 1)
 }
 
 func TestStocksGetQuoteWithWireMock(
@@ -100,7 +103,10 @@ func TestStocksGetQuoteWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 	)
 	request := &sdk.StocksGetQuoteRequest{
-		Symbol: "symbol",
+		Symbol: "AAPL",
+		Precision: sdk.Int(
+			2,
+		),
 	}
 	_, invocationErr := client.Stocks.GetQuote(
 		context.TODO(),
@@ -111,7 +117,7 @@ func TestStocksGetQuoteWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestStocksGetQuoteWithWireMock", "GET", "/stocks/quote", map[string]string{"symbol": "symbol"}, 1)
+	VerifyRequestCount(t, "TestStocksGetQuoteWithWireMock", "GET", "/stocks/quote", map[string]string{"symbol": "AAPL", "precision": "2"}, 1)
 }
 
 func TestStocksGetSymbolsWithWireMock(
@@ -290,10 +296,10 @@ func TestStocksGetMarketHolidaysWithWireMock(
 			"XNYS",
 		),
 		Start: sdk.MustParseDate(
-			"2026-02-17",
+			"2026-02-20",
 		),
 		End: sdk.MustParseDate(
-			"2026-02-24",
+			"2026-02-27",
 		),
 	}
 	_, invocationErr := client.Stocks.GetMarketHolidays(
@@ -305,7 +311,7 @@ func TestStocksGetMarketHolidaysWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestStocksGetMarketHolidaysWithWireMock", "GET", "/stocks/markets/holidays", map[string]string{"mic": "XNYS", "start": "2026-02-17", "end": "2026-02-24"}, 1)
+	VerifyRequestCount(t, "TestStocksGetMarketHolidaysWithWireMock", "GET", "/stocks/markets/holidays", map[string]string{"mic": "XNYS", "start": "2026-02-20", "end": "2026-02-27"}, 1)
 }
 
 func TestStocksGetStockDataWithWireMock(
@@ -346,10 +352,10 @@ func TestStocksGetHistoricalOhlcWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 	)
 	request := &sdk.StocksGetHistoricalOhlcRequest{
-		Symbol:     "symbol",
-		Resolution: sdk.HistoricalDataResolutionValue5,
-		Start:      1,
-		End:        1,
+		Symbol:     "AAPL",
+		Resolution: sdk.HistoricalDataResolutionValue86400,
+		Start:      1797206400,
+		End:        1797552000,
 	}
 	_, invocationErr := client.Stocks.GetHistoricalOhlc(
 		context.TODO(),
@@ -360,7 +366,7 @@ func TestStocksGetHistoricalOhlcWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestStocksGetHistoricalOhlcWithWireMock", "GET", "/stocks/symbol/ohlc", map[string]string{"resolution": "5", "start": "1", "end": "1"}, 1)
+	VerifyRequestCount(t, "TestStocksGetHistoricalOhlcWithWireMock", "GET", "/stocks/AAPL/ohlc", map[string]string{"resolution": "86400", "start": "1797206400", "end": "1797552000"}, 1)
 }
 
 func TestStocksGetHistoricalTicksWithWireMock(
@@ -375,9 +381,9 @@ func TestStocksGetHistoricalTicksWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 	)
 	request := &sdk.StocksGetHistoricalTicksRequest{
-		Symbol: "symbol",
-		Start:  1,
-		End:    1,
+		Symbol: "AAPL",
+		Start:  1797345000,
+		End:    1797345060,
 	}
 	_, invocationErr := client.Stocks.GetHistoricalTicks(
 		context.TODO(),
@@ -388,5 +394,5 @@ func TestStocksGetHistoricalTicksWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestStocksGetHistoricalTicksWithWireMock", "GET", "/stocks/symbol/ticks", map[string]string{"start": "1", "end": "1"}, 1)
+	VerifyRequestCount(t, "TestStocksGetHistoricalTicksWithWireMock", "GET", "/stocks/AAPL/ticks", map[string]string{"start": "1797345000", "end": "1797345060"}, 1)
 }

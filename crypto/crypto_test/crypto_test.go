@@ -123,7 +123,7 @@ func TestCryptoGetQuotesWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 	)
 	request := &sdk.CryptoGetQuotesRequest{
-		Symbols: "BTC-USD,ETH-USD",
+		Symbols: "BTCUSD,SOLUSD",
 		Precision: sdk.Int(
 			2,
 		),
@@ -137,7 +137,7 @@ func TestCryptoGetQuotesWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestCryptoGetQuotesWithWireMock", "GET", "/crypto/quotes", map[string]string{"symbols": "BTC-USD,ETH-USD", "precision": "2"}, 1)
+	VerifyRequestCount(t, "TestCryptoGetQuotesWithWireMock", "GET", "/crypto/quotes", map[string]string{"symbols": "BTCUSD,SOLUSD", "precision": "2"}, 1)
 }
 
 func TestCryptoGetQuoteWithWireMock(
@@ -152,7 +152,7 @@ func TestCryptoGetQuoteWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 	)
 	request := &sdk.CryptoGetQuoteRequest{
-		Symbol: "BTC-USD",
+		Symbol: "BTCUSD",
 		Precision: sdk.Int(
 			2,
 		),
@@ -166,7 +166,7 @@ func TestCryptoGetQuoteWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestCryptoGetQuoteWithWireMock", "GET", "/crypto/quote", map[string]string{"symbol": "BTC-USD", "precision": "2"}, 1)
+	VerifyRequestCount(t, "TestCryptoGetQuoteWithWireMock", "GET", "/crypto/quote", map[string]string{"symbol": "BTCUSD", "precision": "2"}, 1)
 }
 
 func TestCryptoGetSymbolsWithWireMock(
@@ -215,4 +215,61 @@ func TestCryptoGetInsightsWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestCryptoGetInsightsWithWireMock", "GET", "/crypto/insights", nil, 1)
+}
+
+func TestCryptoGetHistoricalOhlcWithWireMock(
+	t *testing.T,
+) {
+	wiremockPort := os.Getenv("WIREMOCK_PORT")
+	if wiremockPort == "" {
+		wiremockPort = "8080"
+	}
+	WireMockBaseURL := "http://localhost:" + wiremockPort
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &sdk.CryptoGetHistoricalOhlcRequest{
+		Symbol:     "BTCUSD",
+		Resolution: sdk.HistoricalDataResolutionValue86400,
+		Start:      1797206400,
+		End:        1797552000,
+	}
+	_, invocationErr := client.Crypto.GetHistoricalOhlc(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestCryptoGetHistoricalOhlcWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestCryptoGetHistoricalOhlcWithWireMock", "GET", "/crypto/BTCUSD/ohlc", map[string]string{"resolution": "86400", "start": "1797206400", "end": "1797552000"}, 1)
+}
+
+func TestCryptoGetHistoricalTicksWithWireMock(
+	t *testing.T,
+) {
+	wiremockPort := os.Getenv("WIREMOCK_PORT")
+	if wiremockPort == "" {
+		wiremockPort = "8080"
+	}
+	WireMockBaseURL := "http://localhost:" + wiremockPort
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &sdk.CryptoGetHistoricalTicksRequest{
+		Symbol: "BTCUSD",
+		Start:  1797345000,
+		End:    1797345060,
+	}
+	_, invocationErr := client.Crypto.GetHistoricalTicks(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestCryptoGetHistoricalTicksWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestCryptoGetHistoricalTicksWithWireMock", "GET", "/crypto/BTCUSD/ticks", map[string]string{"start": "1797345000", "end": "1797345060"}, 1)
 }

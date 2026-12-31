@@ -74,7 +74,10 @@ func TestIndicesGetQuotesWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 	)
 	request := &sdk.IndicesGetQuotesRequest{
-		Symbols: "symbols",
+		Symbols: "SP500,NAS100",
+		Precision: sdk.Int(
+			2,
+		),
 	}
 	_, invocationErr := client.Indices.GetQuotes(
 		context.TODO(),
@@ -85,7 +88,7 @@ func TestIndicesGetQuotesWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestIndicesGetQuotesWithWireMock", "GET", "/indices/quotes", map[string]string{"symbols": "symbols"}, 1)
+	VerifyRequestCount(t, "TestIndicesGetQuotesWithWireMock", "GET", "/indices/quotes", map[string]string{"symbols": "SP500,NAS100", "precision": "2"}, 1)
 }
 
 func TestIndicesGetQuoteWithWireMock(
@@ -100,7 +103,7 @@ func TestIndicesGetQuoteWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 	)
 	request := &sdk.IndicesGetQuoteRequest{
-		Symbol: "DJI",
+		Symbol: "SP500",
 		Precision: sdk.Int(
 			2,
 		),
@@ -114,7 +117,7 @@ func TestIndicesGetQuoteWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestIndicesGetQuoteWithWireMock", "GET", "/indices/quote", map[string]string{"symbol": "DJI", "precision": "2"}, 1)
+	VerifyRequestCount(t, "TestIndicesGetQuoteWithWireMock", "GET", "/indices/quote", map[string]string{"symbol": "SP500", "precision": "2"}, 1)
 }
 
 func TestIndicesGetSymbolsWithWireMock(
@@ -163,4 +166,61 @@ func TestIndicesGetInsightsWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestIndicesGetInsightsWithWireMock", "GET", "/indices/insights", nil, 1)
+}
+
+func TestIndicesGetHistoricalOhlcWithWireMock(
+	t *testing.T,
+) {
+	wiremockPort := os.Getenv("WIREMOCK_PORT")
+	if wiremockPort == "" {
+		wiremockPort = "8080"
+	}
+	WireMockBaseURL := "http://localhost:" + wiremockPort
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &sdk.IndicesGetHistoricalOhlcRequest{
+		Symbol:     "SP500",
+		Resolution: sdk.HistoricalDataResolutionValue86400,
+		Start:      1797206400,
+		End:        1797552000,
+	}
+	_, invocationErr := client.Indices.GetHistoricalOhlc(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestIndicesGetHistoricalOhlcWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestIndicesGetHistoricalOhlcWithWireMock", "GET", "/indices/SP500/ohlc", map[string]string{"resolution": "86400", "start": "1797206400", "end": "1797552000"}, 1)
+}
+
+func TestIndicesGetHistoricalTicksWithWireMock(
+	t *testing.T,
+) {
+	wiremockPort := os.Getenv("WIREMOCK_PORT")
+	if wiremockPort == "" {
+		wiremockPort = "8080"
+	}
+	WireMockBaseURL := "http://localhost:" + wiremockPort
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &sdk.IndicesGetHistoricalTicksRequest{
+		Symbol: "SP500",
+		Start:  1797345000,
+		End:    1797345060,
+	}
+	_, invocationErr := client.Indices.GetHistoricalTicks(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestIndicesGetHistoricalTicksWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestIndicesGetHistoricalTicksWithWireMock", "GET", "/indices/SP500/ticks", map[string]string{"start": "1797345000", "end": "1797345060"}, 1)
 }

@@ -188,7 +188,10 @@ Get the last quote tick for the provided symbols.
 
 ```go
 request := &sdk.CurrenciesGetQuotesRequest{
-        Symbols: "symbols",
+        Symbols: "EURUSD,GBPUSD",
+        Precision: sdk.Int(
+            4,
+        ),
     }
 client.Currencies.GetQuotes(
         context.TODO(),
@@ -257,7 +260,7 @@ Get the last quote tick for the provided symbol.
 
 ```go
 request := &sdk.CurrenciesGetQuoteRequest{
-        Symbol: "EUR-USD",
+        Symbol: "EURUSD",
         Precision: sdk.Int(
             4,
         ),
@@ -459,6 +462,189 @@ client.Currencies.GetInsights(
 </dl>
 </details>
 
+<details><summary><code>client.Currencies.GetHistoricalOhlc(Symbol) -> *sdk.HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sdk.CurrenciesGetHistoricalOhlcRequest{
+        Symbol: "EURUSD",
+        Resolution: sdk.HistoricalDataResolutionValue86400,
+        Start: 1797206400,
+        End: 1797552000,
+    }
+client.Currencies.GetHistoricalOhlc(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `*sdk.HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Currencies.GetHistoricalTicks(Symbol) -> *sdk.CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sdk.CurrenciesGetHistoricalTicksRequest{
+        Symbol: "EURUSD",
+        Start: 1797345000,
+        End: 1797345060,
+    }
+client.Currencies.GetHistoricalTicks(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `*string` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `*int` — The number of ticks per page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## crypto
 <details><summary><code>client.Crypto.Convert(From, To) -> *sdk.CryptoConversion</code></summary>
 <dl>
@@ -616,7 +802,7 @@ Get the last quote tick for the provided symbols.
 
 ```go
 request := &sdk.CryptoGetQuotesRequest{
-        Symbols: "BTC-USD,ETH-USD",
+        Symbols: "BTCUSD,SOLUSD",
         Precision: sdk.Int(
             2,
         ),
@@ -688,7 +874,7 @@ Get the last quote tick for the provided symbol.
 
 ```go
 request := &sdk.CryptoGetQuoteRequest{
-        Symbol: "BTC-USD",
+        Symbol: "BTCUSD",
         Precision: sdk.Int(
             2,
         ),
@@ -890,6 +1076,189 @@ client.Crypto.GetInsights(
 </dl>
 </details>
 
+<details><summary><code>client.Crypto.GetHistoricalOhlc(Symbol) -> *sdk.HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sdk.CryptoGetHistoricalOhlcRequest{
+        Symbol: "BTCUSD",
+        Resolution: sdk.HistoricalDataResolutionValue86400,
+        Start: 1797206400,
+        End: 1797552000,
+    }
+client.Crypto.GetHistoricalOhlc(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `*sdk.HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Crypto.GetHistoricalTicks(Symbol) -> *sdk.CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sdk.CryptoGetHistoricalTicksRequest{
+        Symbol: "BTCUSD",
+        Start: 1797345000,
+        End: 1797345060,
+    }
+client.Crypto.GetHistoricalTicks(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `*string` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `*int` — The number of ticks per page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## indices
 <details><summary><code>client.Indices.GetQuotes() -> *sdk.LastQuotes</code></summary>
 <dl>
@@ -919,7 +1288,10 @@ Get the last quote tick for the provided symbols.
 
 ```go
 request := &sdk.IndicesGetQuotesRequest{
-        Symbols: "symbols",
+        Symbols: "SP500,NAS100",
+        Precision: sdk.Int(
+            2,
+        ),
     }
 client.Indices.GetQuotes(
         context.TODO(),
@@ -988,7 +1360,7 @@ Get the last quote tick for the provided symbol.
 
 ```go
 request := &sdk.IndicesGetQuoteRequest{
-        Symbol: "DJI",
+        Symbol: "SP500",
         Precision: sdk.Int(
             2,
         ),
@@ -1190,6 +1562,189 @@ client.Indices.GetInsights(
 </dl>
 </details>
 
+<details><summary><code>client.Indices.GetHistoricalOhlc(Symbol) -> *sdk.HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sdk.IndicesGetHistoricalOhlcRequest{
+        Symbol: "SP500",
+        Resolution: sdk.HistoricalDataResolutionValue86400,
+        Start: 1797206400,
+        End: 1797552000,
+    }
+client.Indices.GetHistoricalOhlc(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `*sdk.HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Indices.GetHistoricalTicks(Symbol) -> *sdk.CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sdk.IndicesGetHistoricalTicksRequest{
+        Symbol: "SP500",
+        Start: 1797345000,
+        End: 1797345060,
+    }
+client.Indices.GetHistoricalTicks(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `*string` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `*int` — The number of ticks per page.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## stocks
 <details><summary><code>client.Stocks.GetQuotes() -> *sdk.LastQuotes</code></summary>
 <dl>
@@ -1219,7 +1774,10 @@ Get the last quote tick for the provided symbols.
 
 ```go
 request := &sdk.StocksGetQuotesRequest{
-        Symbols: "symbols",
+        Symbols: "AAPL,MSFT",
+        Precision: sdk.Int(
+            2,
+        ),
     }
 client.Stocks.GetQuotes(
         context.TODO(),
@@ -1288,7 +1846,10 @@ Get the last quote tick for the provided symbol.
 
 ```go
 request := &sdk.StocksGetQuoteRequest{
-        Symbol: "symbol",
+        Symbol: "AAPL",
+        Precision: sdk.Int(
+            2,
+        ),
     }
 client.Stocks.GetQuote(
         context.TODO(),
@@ -1772,10 +2333,10 @@ request := &sdk.StocksGetMarketHolidaysRequest{
             "XNYS",
         ),
         Start: sdk.MustParseDate(
-            "2026-02-17",
+            "2026-02-20",
         ),
         End: sdk.MustParseDate(
-            "2026-02-24",
+            "2026-02-27",
         ),
     }
 client.Stocks.GetMarketHolidays(
@@ -1900,10 +2461,10 @@ Get historical OHLC candles for a symbol in a selected resolution and time range
 
 ```go
 request := &sdk.StocksGetHistoricalOhlcRequest{
-        Symbol: "symbol",
-        Resolution: sdk.HistoricalDataResolutionValue5,
-        Start: 1,
-        End: 1,
+        Symbol: "AAPL",
+        Resolution: sdk.HistoricalDataResolutionValue86400,
+        Start: 1797206400,
+        End: 1797552000,
     }
 client.Stocks.GetHistoricalOhlc(
         context.TODO(),
@@ -1988,9 +2549,9 @@ Get raw historical ticks for a symbol in a selected time range using cursor pagi
 
 ```go
 request := &sdk.StocksGetHistoricalTicksRequest{
-        Symbol: "symbol",
-        Start: 1,
-        End: 1,
+        Symbol: "AAPL",
+        Start: 1797345000,
+        End: 1797345060,
     }
 client.Stocks.GetHistoricalTicks(
         context.TODO(),
@@ -2084,7 +2645,10 @@ Get the last quote tick for the provided symbols.
 
 ```go
 request := &sdk.CommoditiesGetQuotesRequest{
-        Symbols: "symbols",
+        Symbols: "GOLD,BRENT",
+        Precision: sdk.Int(
+            2,
+        ),
     }
 client.Commodities.GetQuotes(
         context.TODO(),
@@ -2387,6 +2951,189 @@ client.Commodities.GetTypes(
     )
 }
 ```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Commodities.GetHistoricalOhlc(Symbol) -> *sdk.HistoricalOhlcResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get historical OHLC candles for a symbol in a selected resolution and time range.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sdk.CommoditiesGetHistoricalOhlcRequest{
+        Symbol: "GOLD",
+        Resolution: sdk.HistoricalDataResolutionValue86400,
+        Start: 1797206400,
+        End: 1797552000,
+    }
+client.Commodities.GetHistoricalOhlc(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**resolution:** `*sdk.HistoricalDataResolution` — Resolution in seconds.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Commodities.GetHistoricalTicks(Symbol) -> *sdk.CursorPageTCustomizedHistoricalRawTick</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sdk.CommoditiesGetHistoricalTicksRequest{
+        Symbol: "GOLD",
+        Start: 1797345000,
+        End: 1797345060,
+    }
+client.Commodities.GetHistoricalTicks(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**symbol:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start:** `int` — Unix timestamp (inclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**end:** `int` — Unix timestamp (exclusive).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `*string` — Cursor for the next page
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `*int` — The number of ticks per page.
+    
 </dd>
 </dl>
 </dd>

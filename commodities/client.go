@@ -114,3 +114,37 @@ func (c *Client) GetTypes(
 	}
 	return response.Body, nil
 }
+
+// Get historical OHLC candles for a symbol in a selected resolution and time range.
+func (c *Client) GetHistoricalOhlc(
+	ctx context.Context,
+	request *sdk.CommoditiesGetHistoricalOhlcRequest,
+	opts ...option.RequestOption,
+) (*sdk.HistoricalOhlcResponse, error) {
+	response, err := c.WithRawResponse.GetHistoricalOhlc(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Get raw historical ticks for a symbol in a selected time range using cursor pagination.
+func (c *Client) GetHistoricalTicks(
+	ctx context.Context,
+	request *sdk.CommoditiesGetHistoricalTicksRequest,
+	opts ...option.RequestOption,
+) (*sdk.CursorPageTCustomizedHistoricalRawTick, error) {
+	response, err := c.WithRawResponse.GetHistoricalTicks(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}

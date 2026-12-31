@@ -7,6 +7,126 @@ import (
 )
 
 var (
+	indicesGetHistoricalOhlcRequestFieldSymbol     = big.NewInt(1 << 0)
+	indicesGetHistoricalOhlcRequestFieldResolution = big.NewInt(1 << 1)
+	indicesGetHistoricalOhlcRequestFieldStart      = big.NewInt(1 << 2)
+	indicesGetHistoricalOhlcRequestFieldEnd        = big.NewInt(1 << 3)
+)
+
+type IndicesGetHistoricalOhlcRequest struct {
+	Symbol string `json:"-" url:"-"`
+	// Resolution in seconds.
+	Resolution HistoricalDataResolution `json:"-" url:"resolution"`
+	// Unix timestamp (inclusive).
+	Start int `json:"-" url:"start"`
+	// Unix timestamp (exclusive).
+	End int `json:"-" url:"end"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (i *IndicesGetHistoricalOhlcRequest) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetSymbol sets the Symbol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IndicesGetHistoricalOhlcRequest) SetSymbol(symbol string) {
+	i.Symbol = symbol
+	i.require(indicesGetHistoricalOhlcRequestFieldSymbol)
+}
+
+// SetResolution sets the Resolution field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IndicesGetHistoricalOhlcRequest) SetResolution(resolution HistoricalDataResolution) {
+	i.Resolution = resolution
+	i.require(indicesGetHistoricalOhlcRequestFieldResolution)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IndicesGetHistoricalOhlcRequest) SetStart(start int) {
+	i.Start = start
+	i.require(indicesGetHistoricalOhlcRequestFieldStart)
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IndicesGetHistoricalOhlcRequest) SetEnd(end int) {
+	i.End = end
+	i.require(indicesGetHistoricalOhlcRequestFieldEnd)
+}
+
+var (
+	indicesGetHistoricalTicksRequestFieldSymbol = big.NewInt(1 << 0)
+	indicesGetHistoricalTicksRequestFieldStart  = big.NewInt(1 << 1)
+	indicesGetHistoricalTicksRequestFieldEnd    = big.NewInt(1 << 2)
+	indicesGetHistoricalTicksRequestFieldCursor = big.NewInt(1 << 3)
+	indicesGetHistoricalTicksRequestFieldLimit  = big.NewInt(1 << 4)
+)
+
+type IndicesGetHistoricalTicksRequest struct {
+	Symbol string `json:"-" url:"-"`
+	// Unix timestamp (inclusive).
+	Start int `json:"-" url:"start"`
+	// Unix timestamp (exclusive).
+	End int `json:"-" url:"end"`
+	// Cursor for the next page
+	Cursor *string `json:"-" url:"cursor,omitempty"`
+	// The number of ticks per page.
+	Limit *int `json:"-" url:"limit,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (i *IndicesGetHistoricalTicksRequest) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetSymbol sets the Symbol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IndicesGetHistoricalTicksRequest) SetSymbol(symbol string) {
+	i.Symbol = symbol
+	i.require(indicesGetHistoricalTicksRequestFieldSymbol)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IndicesGetHistoricalTicksRequest) SetStart(start int) {
+	i.Start = start
+	i.require(indicesGetHistoricalTicksRequestFieldStart)
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IndicesGetHistoricalTicksRequest) SetEnd(end int) {
+	i.End = end
+	i.require(indicesGetHistoricalTicksRequestFieldEnd)
+}
+
+// SetCursor sets the Cursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IndicesGetHistoricalTicksRequest) SetCursor(cursor *string) {
+	i.Cursor = cursor
+	i.require(indicesGetHistoricalTicksRequestFieldCursor)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IndicesGetHistoricalTicksRequest) SetLimit(limit *int) {
+	i.Limit = limit
+	i.require(indicesGetHistoricalTicksRequestFieldLimit)
+}
+
+var (
 	indicesGetInsightsRequestFieldCursor = big.NewInt(1 << 0)
 	indicesGetInsightsRequestFieldSize   = big.NewInt(1 << 1)
 )

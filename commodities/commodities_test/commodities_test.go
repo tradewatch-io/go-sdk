@@ -74,7 +74,10 @@ func TestCommoditiesGetQuotesWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 	)
 	request := &sdk.CommoditiesGetQuotesRequest{
-		Symbols: "symbols",
+		Symbols: "GOLD,BRENT",
+		Precision: sdk.Int(
+			2,
+		),
 	}
 	_, invocationErr := client.Commodities.GetQuotes(
 		context.TODO(),
@@ -85,7 +88,7 @@ func TestCommoditiesGetQuotesWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestCommoditiesGetQuotesWithWireMock", "GET", "/commodities/quotes", map[string]string{"symbols": "symbols"}, 1)
+	VerifyRequestCount(t, "TestCommoditiesGetQuotesWithWireMock", "GET", "/commodities/quotes", map[string]string{"symbols": "GOLD,BRENT", "precision": "2"}, 1)
 }
 
 func TestCommoditiesGetQuoteWithWireMock(
@@ -185,4 +188,61 @@ func TestCommoditiesGetTypesWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestCommoditiesGetTypesWithWireMock", "GET", "/commodities/types", nil, 1)
+}
+
+func TestCommoditiesGetHistoricalOhlcWithWireMock(
+	t *testing.T,
+) {
+	wiremockPort := os.Getenv("WIREMOCK_PORT")
+	if wiremockPort == "" {
+		wiremockPort = "8080"
+	}
+	WireMockBaseURL := "http://localhost:" + wiremockPort
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &sdk.CommoditiesGetHistoricalOhlcRequest{
+		Symbol:     "GOLD",
+		Resolution: sdk.HistoricalDataResolutionValue86400,
+		Start:      1797206400,
+		End:        1797552000,
+	}
+	_, invocationErr := client.Commodities.GetHistoricalOhlc(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestCommoditiesGetHistoricalOhlcWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestCommoditiesGetHistoricalOhlcWithWireMock", "GET", "/commodities/GOLD/ohlc", map[string]string{"resolution": "86400", "start": "1797206400", "end": "1797552000"}, 1)
+}
+
+func TestCommoditiesGetHistoricalTicksWithWireMock(
+	t *testing.T,
+) {
+	wiremockPort := os.Getenv("WIREMOCK_PORT")
+	if wiremockPort == "" {
+		wiremockPort = "8080"
+	}
+	WireMockBaseURL := "http://localhost:" + wiremockPort
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &sdk.CommoditiesGetHistoricalTicksRequest{
+		Symbol: "GOLD",
+		Start:  1797345000,
+		End:    1797345060,
+	}
+	_, invocationErr := client.Commodities.GetHistoricalTicks(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestCommoditiesGetHistoricalTicksWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestCommoditiesGetHistoricalTicksWithWireMock", "GET", "/commodities/GOLD/ticks", map[string]string{"start": "1797345000", "end": "1797345060"}, 1)
 }

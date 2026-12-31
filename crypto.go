@@ -66,6 +66,126 @@ func (c *CryptoConvertRequest) SetPrecision(precision *int) {
 }
 
 var (
+	cryptoGetHistoricalOhlcRequestFieldSymbol     = big.NewInt(1 << 0)
+	cryptoGetHistoricalOhlcRequestFieldResolution = big.NewInt(1 << 1)
+	cryptoGetHistoricalOhlcRequestFieldStart      = big.NewInt(1 << 2)
+	cryptoGetHistoricalOhlcRequestFieldEnd        = big.NewInt(1 << 3)
+)
+
+type CryptoGetHistoricalOhlcRequest struct {
+	Symbol string `json:"-" url:"-"`
+	// Resolution in seconds.
+	Resolution HistoricalDataResolution `json:"-" url:"resolution"`
+	// Unix timestamp (inclusive).
+	Start int `json:"-" url:"start"`
+	// Unix timestamp (exclusive).
+	End int `json:"-" url:"end"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CryptoGetHistoricalOhlcRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetSymbol sets the Symbol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CryptoGetHistoricalOhlcRequest) SetSymbol(symbol string) {
+	c.Symbol = symbol
+	c.require(cryptoGetHistoricalOhlcRequestFieldSymbol)
+}
+
+// SetResolution sets the Resolution field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CryptoGetHistoricalOhlcRequest) SetResolution(resolution HistoricalDataResolution) {
+	c.Resolution = resolution
+	c.require(cryptoGetHistoricalOhlcRequestFieldResolution)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CryptoGetHistoricalOhlcRequest) SetStart(start int) {
+	c.Start = start
+	c.require(cryptoGetHistoricalOhlcRequestFieldStart)
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CryptoGetHistoricalOhlcRequest) SetEnd(end int) {
+	c.End = end
+	c.require(cryptoGetHistoricalOhlcRequestFieldEnd)
+}
+
+var (
+	cryptoGetHistoricalTicksRequestFieldSymbol = big.NewInt(1 << 0)
+	cryptoGetHistoricalTicksRequestFieldStart  = big.NewInt(1 << 1)
+	cryptoGetHistoricalTicksRequestFieldEnd    = big.NewInt(1 << 2)
+	cryptoGetHistoricalTicksRequestFieldCursor = big.NewInt(1 << 3)
+	cryptoGetHistoricalTicksRequestFieldLimit  = big.NewInt(1 << 4)
+)
+
+type CryptoGetHistoricalTicksRequest struct {
+	Symbol string `json:"-" url:"-"`
+	// Unix timestamp (inclusive).
+	Start int `json:"-" url:"start"`
+	// Unix timestamp (exclusive).
+	End int `json:"-" url:"end"`
+	// Cursor for the next page
+	Cursor *string `json:"-" url:"cursor,omitempty"`
+	// The number of ticks per page.
+	Limit *int `json:"-" url:"limit,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CryptoGetHistoricalTicksRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetSymbol sets the Symbol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CryptoGetHistoricalTicksRequest) SetSymbol(symbol string) {
+	c.Symbol = symbol
+	c.require(cryptoGetHistoricalTicksRequestFieldSymbol)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CryptoGetHistoricalTicksRequest) SetStart(start int) {
+	c.Start = start
+	c.require(cryptoGetHistoricalTicksRequestFieldStart)
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CryptoGetHistoricalTicksRequest) SetEnd(end int) {
+	c.End = end
+	c.require(cryptoGetHistoricalTicksRequestFieldEnd)
+}
+
+// SetCursor sets the Cursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CryptoGetHistoricalTicksRequest) SetCursor(cursor *string) {
+	c.Cursor = cursor
+	c.require(cryptoGetHistoricalTicksRequestFieldCursor)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CryptoGetHistoricalTicksRequest) SetLimit(limit *int) {
+	c.Limit = limit
+	c.require(cryptoGetHistoricalTicksRequestFieldLimit)
+}
+
+var (
 	cryptoGetInsightsRequestFieldCursor = big.NewInt(1 << 0)
 	cryptoGetInsightsRequestFieldSize   = big.NewInt(1 << 1)
 )

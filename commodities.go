@@ -10,6 +10,126 @@ import (
 )
 
 var (
+	commoditiesGetHistoricalOhlcRequestFieldSymbol     = big.NewInt(1 << 0)
+	commoditiesGetHistoricalOhlcRequestFieldResolution = big.NewInt(1 << 1)
+	commoditiesGetHistoricalOhlcRequestFieldStart      = big.NewInt(1 << 2)
+	commoditiesGetHistoricalOhlcRequestFieldEnd        = big.NewInt(1 << 3)
+)
+
+type CommoditiesGetHistoricalOhlcRequest struct {
+	Symbol string `json:"-" url:"-"`
+	// Resolution in seconds.
+	Resolution HistoricalDataResolution `json:"-" url:"resolution"`
+	// Unix timestamp (inclusive).
+	Start int `json:"-" url:"start"`
+	// Unix timestamp (exclusive).
+	End int `json:"-" url:"end"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CommoditiesGetHistoricalOhlcRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetSymbol sets the Symbol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CommoditiesGetHistoricalOhlcRequest) SetSymbol(symbol string) {
+	c.Symbol = symbol
+	c.require(commoditiesGetHistoricalOhlcRequestFieldSymbol)
+}
+
+// SetResolution sets the Resolution field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CommoditiesGetHistoricalOhlcRequest) SetResolution(resolution HistoricalDataResolution) {
+	c.Resolution = resolution
+	c.require(commoditiesGetHistoricalOhlcRequestFieldResolution)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CommoditiesGetHistoricalOhlcRequest) SetStart(start int) {
+	c.Start = start
+	c.require(commoditiesGetHistoricalOhlcRequestFieldStart)
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CommoditiesGetHistoricalOhlcRequest) SetEnd(end int) {
+	c.End = end
+	c.require(commoditiesGetHistoricalOhlcRequestFieldEnd)
+}
+
+var (
+	commoditiesGetHistoricalTicksRequestFieldSymbol = big.NewInt(1 << 0)
+	commoditiesGetHistoricalTicksRequestFieldStart  = big.NewInt(1 << 1)
+	commoditiesGetHistoricalTicksRequestFieldEnd    = big.NewInt(1 << 2)
+	commoditiesGetHistoricalTicksRequestFieldCursor = big.NewInt(1 << 3)
+	commoditiesGetHistoricalTicksRequestFieldLimit  = big.NewInt(1 << 4)
+)
+
+type CommoditiesGetHistoricalTicksRequest struct {
+	Symbol string `json:"-" url:"-"`
+	// Unix timestamp (inclusive).
+	Start int `json:"-" url:"start"`
+	// Unix timestamp (exclusive).
+	End int `json:"-" url:"end"`
+	// Cursor for the next page
+	Cursor *string `json:"-" url:"cursor,omitempty"`
+	// The number of ticks per page.
+	Limit *int `json:"-" url:"limit,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CommoditiesGetHistoricalTicksRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetSymbol sets the Symbol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CommoditiesGetHistoricalTicksRequest) SetSymbol(symbol string) {
+	c.Symbol = symbol
+	c.require(commoditiesGetHistoricalTicksRequestFieldSymbol)
+}
+
+// SetStart sets the Start field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CommoditiesGetHistoricalTicksRequest) SetStart(start int) {
+	c.Start = start
+	c.require(commoditiesGetHistoricalTicksRequestFieldStart)
+}
+
+// SetEnd sets the End field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CommoditiesGetHistoricalTicksRequest) SetEnd(end int) {
+	c.End = end
+	c.require(commoditiesGetHistoricalTicksRequestFieldEnd)
+}
+
+// SetCursor sets the Cursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CommoditiesGetHistoricalTicksRequest) SetCursor(cursor *string) {
+	c.Cursor = cursor
+	c.require(commoditiesGetHistoricalTicksRequestFieldCursor)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CommoditiesGetHistoricalTicksRequest) SetLimit(limit *int) {
+	c.Limit = limit
+	c.require(commoditiesGetHistoricalTicksRequestFieldLimit)
+}
+
+var (
 	commoditiesGetInsightsRequestFieldCursor = big.NewInt(1 << 0)
 	commoditiesGetInsightsRequestFieldSize   = big.NewInt(1 << 1)
 )
